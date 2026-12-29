@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aries Monitor</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101014;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:650px;margin:auto}
+header{
+ border:1px solid #a9813c;border-radius:16px;
+ padding:22px;background:#19171b;
+}
+h1{color:#e5bd69;margin:0}
+.sub{color:#a99b7d;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.card,.account{
+ background:#201e24;border:1px solid #393139;
+ border-radius:12px;padding:17px;
+}
+small{color:#aaa}
+.value{font-size:27px;color:#e5bd69;margin-top:8px}
+.account{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:10px 0;
+}
+.status{color:#aaa;font-size:12px}
+h3{color:#e5bd69}
+footer{color:#888;text-align:center;margin-top:25px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>♈ ARIES MONITOR 👑</h1>
+<p class="sub">DIVINE FRUIT • PREMIUM DASHBOARD</p>
+</header>
+
+<div class="stats">
+<div class="card">
+<small>CONNECTED ACCOUNTS</small>
+<div class="value">0 / 5</div>
+</div>
+<div class="card">
+<small>TOTAL BOUNTY</small>
+<div class="value">0</div>
+</div>
+</div>
+
+<h3>ACCOUNT MONITOR</h3>
+<div id="accounts"></div>
+
+<div class="card">
+<small>BOUNTY UPDATE INTERVAL</small>
+<div class="value">10 MINUTES</div>
+<small>Automatic monitoring</small>
+</div>
+
+<footer>♈ ARIES HUB • 2026</footer>
+</div>
+
+<script>
+const accounts = document.getElementById("accounts");
+
+for(let i=1;i<=5;i++){
+ const item=document.createElement("div");
+ item.className="account";
+ item.innerHTML=`
+ <div>
+ <b>Account ${i}</b><br>
+ <span class="status">Waiting for connection</span>
+ </div>
+ <span class="status">OFFLINE</span>`;
+ accounts.appendChild(item);
+}
+</script>
+</body>
+</html>
